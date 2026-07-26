@@ -41,8 +41,10 @@ jobs:
             --exclude ".github/*" \
             --exclude "*.DS_Store"
 
-      - name: Upload deploy proof
-        run: printf '%s' "$GITHUB_SHA" | aws s3 cp - "s3://$BUCKET/.cd-proof/$GITHUB_RUN_ID"
+      # Stable path, NOT unique-per-run. A unique path is always a cache miss,
+      # so it proves the upload worked but never that the cache was cleared.
+      - name: Publish version marker
+        run: printf '%s' "$GITHUB_SHA" | aws s3 cp - "s3://$BUCKET/version.txt" --content-type text/plain
 
       # PHASE 6 TEST: invalidation deliberately removed
       # - name: Invalidate CloudFront and wait
@@ -50,8 +52,16 @@ jobs:
       #     ID=$(aws cloudfront create-invalidation --distribution-id "$CF" --paths "/*" --query Invalidation.Id --output text)
       #     aws cloudfront wait invalidation-completed --distribution-id "$CF" --id "$ID"
 
-      - name: Verify live site serves this commit
+      - name: Verify the CDN serves this commit
         run: |
-          LIVE=$(curl --fail --silent --retry 5 --retry-delay 3 "https://$CF_DOMAIN/.cd-proof/$GITHUB_RUN_ID")
-          test "$LIVE" = "$GITHUB_SHA"
-          echo "$ENV_NAME is serving ${GITHUB_SHA:0:7} at https://$CF_DOMAIN"
+          for i in 1 2 3 4 5; do
+            LIVE=$(curl --fail --silent "https://$CF_DOMAIN/version.txt" || true)
+            if [ "$LIVE" = "$GITHUB_SHA" ]; then
+              echo "$ENV_NAME is serving ${GITHUB_SHA:0:7} at https://$CF_DOMAIN"
+              exit 0
+            fi
+            echo "attempt $i: CDN has ${LIVE:0:7}, want ${GITHUB_SHA:0:7}"
+            sleep 6
+          done
+          echo "FAILED: CDN still serving stale content after deploy"
+          exit 1

@@ -36,9 +36,12 @@ jobs:
 
       - name: Sync to S3
         run: |
+          # Everything in the repo root is PUBLIC once synced. Excludes are the
+          # only thing standing between an internal doc and the live website.
           aws s3 sync . "s3://$BUCKET" --delete \
             --exclude ".git/*" \
             --exclude ".github/*" \
+            --exclude "*.md" \
             --exclude "*.DS_Store"
 
       # Stable path, NOT unique-per-run. A unique path is always a cache miss,

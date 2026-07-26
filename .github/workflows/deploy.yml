@@ -1,0 +1,49 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      BUCKET: ${{ vars.S3_BUCKET }}
+      CF: ${{ vars.CF_DISTRIBUTION_ID }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          aws-region: ${{ vars.AWS_REGION }}
+          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}
+          role-session-name: deploy-${{ github.run_id }}
+
+      - name: Sync to S3
+        run: |
+          aws s3 sync . "s3://$BUCKET" --delete \
+            --exclude ".git/*" \
+            --exclude ".github/*" \
+            --exclude "*.DS_Store"
+
+      - name: Upload deploy proof
+        run: printf '%s' "$GITHUB_SHA" | aws s3 cp - "s3://$BUCKET/.cd-proof/$GITHUB_RUN_ID"
+
+      - name: Invalidate CloudFront and wait
+        run: |
+          ID=$(aws cloudfront create-invalidation --distribution-id "$CF" --paths "/*" --query Invalidation.Id --output text)
+          aws cloudfront wait invalidation-completed --distribution-id "$CF" --id "$ID"
+
+      - name: Verify live site serves this commit
+        run: |
+          LIVE=$(curl --fail --silent --retry 5 --retry-delay 3 "https://${{ vars.CF_DOMAIN }}/.cd-proof/$GITHUB_RUN_ID")
+          test "$LIVE" = "$GITHUB_SHA"

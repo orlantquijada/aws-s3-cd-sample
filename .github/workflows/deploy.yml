@@ -44,10 +44,11 @@ jobs:
       - name: Upload deploy proof
         run: printf '%s' "$GITHUB_SHA" | aws s3 cp - "s3://$BUCKET/.cd-proof/$GITHUB_RUN_ID"
 
-      - name: Invalidate CloudFront and wait
-        run: |
-          ID=$(aws cloudfront create-invalidation --distribution-id "$CF" --paths "/*" --query Invalidation.Id --output text)
-          aws cloudfront wait invalidation-completed --distribution-id "$CF" --id "$ID"
+      # PHASE 6 TEST: invalidation deliberately removed
+      # - name: Invalidate CloudFront and wait
+      #   run: |
+      #     ID=$(aws cloudfront create-invalidation --distribution-id "$CF" --paths "/*" --query Invalidation.Id --output text)
+      #     aws cloudfront wait invalidation-completed --distribution-id "$CF" --id "$ID"
 
       - name: Verify live site serves this commit
         run: |

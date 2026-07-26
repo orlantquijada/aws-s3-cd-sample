@@ -17,6 +17,11 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # Surfaces a clickable URL per environment in the repo sidebar,
+    # and records deploy history against it.
+    environment:
+      name: ${{ github.ref_name == 'prod' && 'production' || 'staging' }}
+      url: https://${{ github.ref_name == 'prod' && vars.PROD_CF_DOMAIN || vars.STAGING_CF_DOMAIN }}
     env:
       ENV_NAME:  ${{ github.ref_name == 'prod' && 'production' || 'staging' }}
       BUCKET:    ${{ github.ref_name == 'prod' && vars.PROD_S3_BUCKET          || vars.STAGING_S3_BUCKET }}

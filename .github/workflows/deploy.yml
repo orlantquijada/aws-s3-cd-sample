@@ -2,11 +2,12 @@ name: Deploy
 
 on:
   push:
-    branches: [main]
+    branches: [main, prod]
   workflow_dispatch:
 
+# Staging and prod deploy independently; two pushes to the same branch queue up.
 concurrency:
-  group: deploy
+  group: deploy-${{ github.ref_name }}
   cancel-in-progress: false
 
 permissions:
@@ -17,15 +18,20 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      BUCKET: ${{ vars.S3_BUCKET }}
-      CF: ${{ vars.CF_DISTRIBUTION_ID }}
+      ENV_NAME:  ${{ github.ref_name == 'prod' && 'production' || 'staging' }}
+      BUCKET:    ${{ github.ref_name == 'prod' && vars.PROD_S3_BUCKET          || vars.STAGING_S3_BUCKET }}
+      CF:        ${{ github.ref_name == 'prod' && vars.PROD_CF_DISTRIBUTION_ID || vars.STAGING_CF_DISTRIBUTION_ID }}
+      CF_DOMAIN: ${{ github.ref_name == 'prod' && vars.PROD_CF_DOMAIN          || vars.STAGING_CF_DOMAIN }}
     steps:
       - uses: actions/checkout@v7
+
+      - name: Show target
+        run: echo "Deploying ${GITHUB_SHA:0:7} from $GITHUB_REF_NAME to $ENV_NAME ($BUCKET / $CF)"
 
       - uses: aws-actions/configure-aws-credentials@v6
         with:
           aws-region: ${{ vars.AWS_REGION }}
-          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}
+          role-to-assume: ${{ github.ref_name == 'prod' && vars.PROD_ROLE_ARN || vars.STAGING_ROLE_ARN }}
           role-session-name: deploy-${{ github.run_id }}
 
       - name: Sync to S3
@@ -45,5 +51,6 @@ jobs:
 
       - name: Verify live site serves this commit
         run: |
-          LIVE=$(curl --fail --silent --retry 5 --retry-delay 3 "https://${{ vars.CF_DOMAIN }}/.cd-proof/$GITHUB_RUN_ID")
+          LIVE=$(curl --fail --silent --retry 5 --retry-delay 3 "https://$CF_DOMAIN/.cd-proof/$GITHUB_RUN_ID")
           test "$LIVE" = "$GITHUB_SHA"
+          echo "$ENV_NAME is serving ${GITHUB_SHA:0:7} at https://$CF_DOMAIN"

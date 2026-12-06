@@ -33,6 +33,20 @@ jobs:
       - name: Show target
         run: echo "Deploying ${GITHUB_SHA:0:7} from $GITHUB_REF_NAME to $ENV_NAME ($BUCKET / $CF)"
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build site
+        run: |
+          npm run build
+          test -f dist/index.html
+
       - uses: aws-actions/configure-aws-credentials@v6
         with:
           aws-region: ${{ vars.AWS_REGION }}
@@ -40,14 +54,7 @@ jobs:
           role-session-name: deploy-${{ github.run_id }}
 
       - name: Sync to S3
-        run: |
-          # Everything in the repo root is PUBLIC once synced. Excludes are the
-          # only thing standing between an internal doc and the live website.
-          aws s3 sync . "s3://$BUCKET" --delete \
-            --exclude ".git/*" \
-            --exclude ".github/*" \
-            --exclude "*.md" \
-            --exclude "*.DS_Store"
+        run: aws s3 sync dist "s3://$BUCKET" --delete
 
       # Stable path, NOT unique-per-run. A unique path is always a cache miss,
       # so it proves the upload worked but never that the cache was cleared.

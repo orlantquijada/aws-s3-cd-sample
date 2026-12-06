@@ -1,0 +1,58 @@
+---
+import GTMHead from '../components/GTMHead.astro';
+import GTMBody from '../components/GTMBody.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PageFooter from '../components/PageFooter.astro';
+import baseStyles from '../styles/styles.css?url';
+
+interface Props {
+  title: string;
+  description: string;
+  ogUrl: string;
+  pageStyles?: string;
+  activeNav?: 'product';
+}
+
+const { title, description, ogUrl, pageStyles, activeNav } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <GTMHead />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Alphie Trader" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={ogUrl} />
+    <meta property="og:image" content="https://alphietrader.com/favicon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://alphietrader.com/favicon.png" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href={baseStyles} />
+    {pageStyles && <link rel="stylesheet" href={pageStyles} />}
+  </head>
+  <body>
+    <GTMBody />
+    <PageHeader activeNav={activeNav} />
+    <main>
+      <slot />
+    </main>
+    <PageFooter />
+    <script>
+      import '../scripts/script.js';
+    </script>
+  </body>
+</html>

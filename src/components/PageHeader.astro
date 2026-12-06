@@ -1,0 +1,32 @@
+---
+interface Props {
+  activeNav?: 'product';
+}
+
+const { activeNav } = Astro.props;
+---
+<header class="site-header" id="site-header">
+  <div class="header-inner container">
+    <a href="index.html" class="logo-link" aria-label="Alphie Trader Home">
+      <img src="logo-white.png" alt="Alphie Trader" class="logo-img" />
+      <img src="logo-white.png" alt="Alphie Trader" class="logo-img logo-img-mobile" />
+    </a>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="index.html#features">Platform</a>
+      <a href="index.html#platform">Why Now</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="product.html" style={activeNav === 'product' ? 'color:var(--indigo)' : undefined}>Product Features</a>
+      <a href="https://app.alphietrader.com/login" class="btn btn-primary btn-sm">Download the App</a>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="index.html#features">Platform</a>
+    <a href="index.html#platform">Why Now</a>
+    <a href="index.html#faq">FAQ</a>
+    <a href="product.html" style={activeNav === 'product' ? 'color:var(--indigo)' : undefined}>Product Features</a>
+    <a href="https://app.alphietrader.com/login" class="btn btn-primary btn-full">Download the App</a>
+  </div>
+</header>

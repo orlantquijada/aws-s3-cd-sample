@@ -1,0 +1,97 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import pageStyles from '../styles/pages/contact.css?url';
+import SocialLinks from '../components/SocialLinks.astro';
+---
+<PageLayout
+  title='Contact Us | Alphie Trader'
+  description='Contact Alphie Trader. Reach our support team at support@alphietrader.com, find us on social media, or send us a message. Alphie Trader Limited — Seychelles FSA, License SD168.'
+  ogUrl='https://alphietrader.com/contact.html'
+
+  pageStyles={pageStyles}
+>
+<!-- HERO -->
+    <section class="contact-hero">
+      <div class="contact-hero-bg"></div>
+      <div class="container contact-hero-inner">
+        <span class="eyebrow">Contact</span>
+        <h1>Get in touch</h1>
+        <p>Questions about your account, deposits, or copy trading? Our team is here to help. Reach us using the details below or send a message.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT CONTENT -->
+    <section class="contact-wrap">
+      <div class="container contact-grid">
+
+        <!-- Left: methods + company info -->
+        <div class="contact-aside">
+
+          <div class="contact-card">
+            <h3>Reach us</h3>
+            <div class="contact-method" style="margin-bottom:20px;">
+              <span class="ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm0 2v.01L12 13l8-6.99V6H4zm0 2.5V18h16V8.5l-8 7-8-7z"/></svg>
+              </span>
+              <div>
+                <a href="mailto:support@alphietrader.com">support@alphietrader.com</a>
+                <p>Email our support team — we typically reply within one business day.</p>
+              </div>
+            </div>
+            <div class="contact-method">
+              <span class="ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></svg>
+              </span>
+              <div>
+                <a href="support.html">Help Centre</a>
+                <p>Browse answers to common questions about Alphie Trader.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <h3>Follow us</h3>
+            <SocialLinks />
+          </div>
+
+          <div class="contact-card">
+            <h3>Company information</h3>
+            <div class="company-info">
+              <p class="ci-name">Alphie Trader Limited</p>
+              <p>Securities Dealer — License No. <strong>SD168</strong></p>
+              <p>Regulated by the Seychelles Financial Services Authority (FSA)</p>
+              <p>Registered Address: IMAD Complex, 3rd Floor, Office 12, Ile Du Port, Mahe, Seychelles</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: message form -->
+        <div class="contact-card">
+          <h3>Send us a message</h3>
+          <!-- GoHighLevel form embed - to use a dedicated Contact form, replace the form ID 6fdJys1wkK0PH6xvARDf (in both the iframe src and data-form-id) with your form ID. -->
+         <iframe
+            src="https://api.leadconnectorhq.com/widget/form/XlpOc1wz7vxOCsZhWUV0"
+            style="width:100%;height:100%;border:none;border-radius:3px"
+            id="inline-XlpOc1wz7vxOCsZhWUV0"
+            data-layout="{'id':'INLINE'}"
+            data-trigger-type="alwaysShow"
+            data-trigger-value=""
+            data-activation-type="alwaysActivated"
+            data-activation-value=""
+            data-deactivation-type="neverDeactivate"
+            data-deactivation-value=""
+            data-form-name="Alphie RYI Form"
+            data-height="550"
+            data-layout-iframe-id="inline-XlpOc1wz7vxOCsZhWUV0"
+            data-form-id="XlpOc1wz7vxOCsZhWUV0"
+            title="Alphie RYI Form"
+                >
+        </iframe>
+        <script is:inline src="https://link.msgsndr.com/js/form_embed.js"></script>
+          <p class="form-note">Prefer email? Write to us directly at <a href="mailto:support@alphietrader.com">support@alphietrader.com</a>.</p>
+        </div>
+
+      </div>
+    </section>
+</PageLayout>

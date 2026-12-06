@@ -1,7 +1,7 @@
 # aws-s3-cd-sample
 
-A minimal static site deployed to S3 + CloudFront by GitHub Actions, with no
-long-lived AWS credentials stored anywhere (GitHub OIDC).
+Static Astro marketing site deployed to S3 + CloudFront by GitHub Actions, with
+no long-lived AWS credentials stored anywhere (GitHub OIDC).
 
 ## Environments
 
@@ -12,30 +12,30 @@ long-lived AWS credentials stored anywhere (GitHub OIDC).
 
 Merge to `main` → staging deploys. Merge `main` into `prod` → production deploys.
 
+## Local development
+
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # outputs static site into dist/
+npm run preview  # preview dist/ locally
+```
+
 ## How the deploy works
 
-1. `aws s3 sync --delete` uploads the repo root to the environment's bucket
-2. The commit SHA is written to `version.txt`
-3. CloudFront is invalidated, and the job **waits** for it to complete
-4. The job fetches `version.txt` from the CDN and checks it matches the commit
-
-Step 4 is the point. Uploading to S3 does not update the live site — CloudFront
-serves cached content until invalidated. Without step 4 a deploy can report
-success while the site serves something days old.
-
-`version.txt` is deliberately a **stable** path. An earlier version used a
-unique-per-run path, which is always a cache miss and therefore always passed —
-a check that could not fail.
+1. `npm ci` + `npm run build` compiles Astro into plain static files under `dist/` (preserving `.html` filenames via `build.format: 'file'`)
+2. `aws s3 sync dist --delete` uploads `dist/` to the environment's bucket
+3. The commit SHA is written to `version.txt`
+4. CloudFront is invalidated, and the job **waits** for it to complete
+5. The job fetches `version.txt` from the CDN and checks it matches the commit
 
 ## Layout
 
-- `.github/workflows/deploy.yml` — one workflow, both environments, selected by branch
-- `index.html` — the entire site
-
-Each environment has its own bucket, its own CloudFront distribution, and its
-own IAM role. Each role's trust policy is pinned to a single branch and its
-permissions name only its own bucket and distribution, so a staging deploy is
-structurally incapable of writing to production.
-
-Markdown is excluded from the sync — anything in the repo root is otherwise
-served publicly from the website.
+- `astro.config.mjs` — static build config (`output: 'static'`, `build.format: 'file'`)
+- `src/pages/` — the 6 site pages (`index`, `product`, `support`, `contact`, `legal`, `privacy-policy`)
+- `src/layouts/` — `HomeLayout.astro` and `PageLayout.astro`
+- `src/components/` — shared `GTMHead`, `GTMBody`, `PageHeader`, `PageFooter`, `SocialLinks`
+- `src/styles/` & `src/scripts/` — site stylesheets and vanilla JS
+- `public/` — static files copied verbatim to `dist/` (`docs/*.pdf`, `asset/`, `assets/images/`, `favicon.png`, `logo-white.png`)
+- `.github/workflows/deploy.yml` — builds Astro and deploys `dist/` to S3 + CloudFront
+- `.github/workflows/ci.yml` — verifies `npm run build` and expected `.html` outputs on PRs

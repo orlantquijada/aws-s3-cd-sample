@@ -1,0 +1,67 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import pageStyles from '../styles/pages/legal.css?url';
+---
+<PageLayout
+  title='Legal | Alphie Trader'
+  description='Alphie Trader legal documents — Privacy Policy, Terms & Conditions, Risk Disclosure and Disclaimer. Alphie Trader Limited is regulated by the Seychelles Financial Services Authority (License SD168).'
+  ogUrl='https://alphietrader.com/legal.html'
+
+  pageStyles={pageStyles}
+>
+<!-- HERO -->
+    <section class="legal-hero">
+      <div class="legal-hero-bg"></div>
+      <div class="container legal-hero-inner">
+        <span class="eyebrow">Legals</span>
+        <h1>Legal Documents</h1>
+        <p>Our key legal documents are available below as PDFs. Alphie Trader Limited is a Securities Dealer (License SD168) regulated by the Seychelles Financial Services Authority.</p>
+      </div>
+    </section>
+
+    <!-- DOCUMENT INDEX -->
+    <section class="legal-docs-wrap">
+      <div class="container">
+        <div class="legal-doc-list">
+
+          <a class="legal-doc-card" href="docs/alphie-trader-privacy-policy.pdf" target="_blank" rel="noopener">
+            <span class="legal-doc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 9H14a1 1 0 0 1-1-1V3.5z"/></svg></span>
+            <span class="legal-doc-info">
+              <h2>Privacy Policy</h2>
+              <p>How we collect, use, store and protect your personal information.</p>
+            </span>
+            <span class="legal-doc-cta"><span>PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </a>
+
+          <a class="legal-doc-card" href="docs/alphie-trader-client-agreement.pdf" target="_blank" rel="noopener">
+            <span class="legal-doc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 9H14a1 1 0 0 1-1-1V3.5z"/></svg></span>
+            <span class="legal-doc-info">
+              <h2>Client Agreement</h2>
+              <p>The terms that govern your account and your use of Alphie Trader's services.</p>
+            </span>
+            <span class="legal-doc-cta"><span>PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </a>
+
+          <a class="legal-doc-card" href="docs/alphie-trader-complaints-handling-policy.pdf" target="_blank" rel="noopener">
+            <span class="legal-doc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 9H14a1 1 0 0 1-1-1V3.5z"/></svg></span>
+            <span class="legal-doc-info">
+              <h2>Complaints Handling Policy</h2>
+              <p>How to raise a complaint and how we review and resolve it.</p>
+            </span>
+            <span class="legal-doc-cta"><span>PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </a>
+
+          <a class="legal-doc-card" href="docs/alphie-trader-risk-disclosure-policy.pdf" target="_blank" rel="noopener">
+            <span class="legal-doc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 9H14a1 1 0 0 1-1-1V3.5z"/></svg></span>
+            <span class="legal-doc-info">
+              <h2>Risk Disclosure Policy</h2>
+              <p>The risks of trading CFDs, forex and other leveraged products.</p>
+            </span>
+            <span class="legal-doc-cta"><span>PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </a>
+
+        </div>
+        <p class="legal-note">Documents open as PDFs in a new tab. For a copy or any questions, email <a href="mailto:support@alphietrader.com">support@alphietrader.com</a>.</p>
+      </div>
+    </section>
+</PageLayout>

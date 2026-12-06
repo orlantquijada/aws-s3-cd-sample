@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l){w[l]=w[l]||[];
+  w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});
+  var f=d.getElementsByTagName(s)[0], j=d.createElement(s),
+  dl=l!='dataLayer'?'?l='+l:'';j.async=true;
+  j.src='/u6p8/'+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Alphie Trader Help Centre. Find answers to common questions about your account, deposits, copy trading, and more. Contact support@alphietrader.com." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Alphie Trader" />
+  <meta property="og:title" content="Help Centre | Alphie Trader" />
+  <meta property="og:description" content="Alphie Trader Help Centre. Find answers to common questions about your account, deposits, copy trading, and more. Contact support@alphietrader.com." />
+  <meta property="og:url" content="https://alphietrader.com/support.html" />
+  <meta property="og:image" content="https://alphietrader.com/favicon.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Help Centre | Alphie Trader" />
+  <meta name="twitter:description" content="Alphie Trader Help Centre. Find answers to common questions about your account, deposits, copy trading, and more. Contact support@alphietrader.com." />
+  <meta name="twitter:image" content="https://alphietrader.com/favicon.png" />
+  <title>Help Centre | Alphie Trader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── Help Hero ───────────────────────────────────────── */
+    .help-hero {
+      padding: 130px 0 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .help-hero-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(141,133,251,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(141,133,251,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 100%);
+    }
+    .help-hero-orb {
+      position: absolute;
+      width: 540px; height: 420px;
+      background: radial-gradient(ellipse, rgba(141,133,251,0.13), transparent 70%);
+      top: -80px; left: 50%; transform: translateX(-50%);
+      border-radius: 50%; filter: blur(80px); pointer-events: none;
+    }
+    .help-hero-inner { position: relative; z-index: 1; }
+    .help-hero h1 {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .help-hero h1 em {
+      font-style: italic;
+      background: linear-gradient(110deg, var(--indigo) 0%, var(--cobalt) 60%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      padding-right: 0.12em;
+    }
+    .help-hero p {
+      font-size: 17px;
+      color: var(--text-2);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ── Contact strip ───────────────────────────────────── */
+    .contact-strip {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 0;
+    }
+    .contact-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .contact-item { display: flex; align-items: center; gap: 14px; }
+    .contact-icon {
+      width: 44px; height: 44px;
+      background: var(--indigo-dim);
+      border: 1px solid var(--border-hi);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-icon svg { stroke: var(--indigo); width: 20px; height: 20px; }
+    .contact-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+      color: var(--text-3); text-transform: uppercase;
+      display: block; margin-bottom: 3px;
+    }
+    .contact-value { font-size: 15px; font-weight: 700; color: var(--text-1); }
+    .contact-value a { color: var(--indigo); transition: opacity 0.2s; }
+    .contact-value a:hover { opacity: 0.8; }
+
+    /* ── Support layout ──────────────────────────────────── */
+    .support-content { padding: 64px 0 96px; }
+    .support-grid {
+      display: grid;
+      grid-template-columns: 224px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* Sidebar */
+    .support-nav {
+      position: sticky; top: 110px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 0;
+      overflow: hidden;
+    }
+    .support-nav-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.18em;
+      color: var(--text-3); text-transform: uppercase;
+      padding: 0 18px 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+    .support-nav a {
+      display: flex; align-items: center; gap: 9px;
+      padding: 9px 18px;
+      font-size: 13px; font-weight: 600; color: var(--text-2);
+      transition: color 0.2s, background 0.2s;
+    }
+    .support-nav a:hover { color: var(--indigo); background: var(--indigo-dim); }
+    .support-nav a svg { width: 14px; height: 14px; stroke: currentColor; flex-shrink: 0; }
+
+    /* Section */
+    .support-section { margin-bottom: 56px; scroll-margin-top: 120px; }
+    .support-section:last-of-type { margin-bottom: 0; }
+    .support-section-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .support-section-icon {
+      width: 44px; height: 44px;
+      background: var(--indigo-dim);
+      border: 1px solid var(--border-hi);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .support-section-icon svg { width: 22px; height: 22px; stroke: var(--indigo); }
+    .support-section-title { display: flex; flex-direction: column; }
+    .support-section-title h2 { font-size: 19px; font-weight: 800; color: var(--text-1); }
+    .support-section-title span {
+      font-size: 12px; font-weight: 600; color: var(--text-3); margin-top: 2px;
+    }
+    .support-faqs { display: flex; flex-direction: column; gap: 10px; }
+
+    /* Bottom contact card */
+    .support-contact-card {
+      background: linear-gradient(145deg, #16172A, #0F1022);
+      border: 1px solid var(--border-hi);
+      border-radius: var(--radius-lg);
+      padding: 48px 36px;
+      text-align: center;
+      position: relative; overflow: hidden;
+      margin-top: 56px;
+    }
+    .support-contact-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(141,133,251,0.08), transparent);
+      pointer-events: none;
+    }
+    .support-contact-card h3 {
+      font-size: 24px; font-weight: 800;
+      margin-bottom: 8px; position: relative;
+    }
+    .support-contact-card p {
+      font-size: 15px; color: var(--text-2);
+      margin-bottom: 24px; position: relative; line-height: 1.6;
+    }
+    .email-cta {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-size: 16px; font-weight: 800; color: var(--indigo);
+      border: 1.5px solid var(--border-hi);
+      background: var(--surface);
+      padding: 13px 28px; border-radius: var(--radius);
+      transition: var(--tr); position: relative;
+      text-decoration: none;
+    }
+    .email-cta:hover { background: var(--indigo-dim); transform: translateY(-2px); }
+    .email-cta svg { stroke: var(--indigo); width: 18px; height: 18px; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .support-grid { grid-template-columns: 1fr; }
+      .support-nav { position: static; display: none; }
+    }
+    @media (max-width: 767px) {
+      .help-hero { padding: 110px 0 48px; }
+      .contact-strip-inner { flex-direction: column; gap: 20px; text-align: center; }
+      .contact-item { flex-direction: column; text-align: center; }
+      .support-contact-card { padding: 36px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-THQKRZT9"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- STICKY HEADER -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner container">
+      <a href="index.html" class="logo-link" aria-label="Alphie Trader Home">
+        <img src="logo-white.png" alt="Alphie Trader" class="logo-img" />
+        <img src="logo-white.png" alt="Alphie Trader" class="logo-img logo-img-mobile" />
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="index.html#features">Platform</a>
+        <a href="index.html#platform">Why Now</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="product.html">Product Features</a>
+        <a href="https://app.alphietrader.com/login" class="btn btn-primary btn-sm">Download the App</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="index.html#features">Platform</a>
+      <a href="index.html#platform">Why Now</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="product.html">Product Features</a>
+      <a href="https://app.alphietrader.com/login" class="btn btn-primary btn-full">Download the App</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="help-hero">
+      <div class="help-hero-bg" aria-hidden="true"></div>
+      <div class="help-hero-orb" aria-hidden="true"></div>
+      <div class="container help-hero-inner">
+        <div class="section-label">HELP CENTRE</div>
+        <h1>How can we<br /><em>help you?</em></h1>
+        <p>Find answers to common questions about the Alphie Trader app, your account, and our platform features.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT STRIP -->
+    <div class="contact-strip">
+      <div class="container contact-strip-inner">
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div>
+            <span class="contact-label">Email Support</span>
+            <div class="contact-value"><a href="mailto:support@alphietrader.com">support@alphietrader.com</a></div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div>
+            <span class="contact-label">Response Time</span>
+            <div class="contact-value">Within 24–48 hours</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SUPPORT CONTENT -->
+    <section class="support-content">
+      <div class="container">
+        <div class="support-grid">
+
+          <!-- SIDEBAR NAV -->
+          <aside class="support-nav" aria-label="Support topics">
+            <div class="support-nav-label">Topics</div>
+            <a href="#getting-started">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+              Getting Started
+            </a>
+            <a href="#account-verification">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              Account &amp; Verification
+            </a>
+            <a href="#deposits-withdrawals">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+              Deposits &amp; Withdrawals
+            </a>
+            <a href="#copy-trading">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+              Copy Trading
+            </a>
+            <a href="#portfolio-trades">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              Portfolio &amp; Trades
+            </a>
+            <a href="#community">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              Community Features
+            </a>
+            <a href="#demo-account">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+              Practice Account
+            </a>
+            <a href="#security">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Security
+            </a>
+            <a href="#troubleshooting">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Troubleshooting &amp; Errors
+            </a>
+          </aside>
+
+          <!-- MAIN CONTENT -->
+          <div class="support-main">
+
+            <!-- ── Getting Started ── -->
+            <section class="support-section" id="getting-started">
+              <div class="support-section-header">
+                <div class="support-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                </div>
+                <div class="support-section-title">
+                  <h2>Getting Started</h2>
+                  <span>New to Alphie Trader? Start here.</span>
+                </div>
+              </div>
+              <div class="support-faqs">
+                <details class="faq-item">
+                  <summary>How do I create an Alphie Trader account?</summary>
+                  <div class="faq-body"><p>Download the Alphie Trader app from the App Store or Google Play. Open the app and tap "Register." Enter your email address, create a secure password, and follow the on-screen steps to complete your profile. You will receive a verification email. Click the link inside to activate your account.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>What information do I need to register?</summary>
+                  <div class="faq-body"><p>To create a basic account you need a valid email address and a password. To access full platform features, including live account functionality, you will need to complete our identity verification (KYC) process, which requires a government-issued ID and proof of address.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>Is the app available in my country?</summary>
+                  <div class="faq-body"><p>Alphie Trader cannot be offered in the following prohibited jurisdictions: Iran, Myanmar, the USA, and North Korea. If you are resident in one of these countries we are unable to open an account for you. If you are unsure whether the app is available in your region, please contact us at <a href="mailto:support@alphietrader.com" style="color:var(--indigo)">support@alphietrader.com</a> and we will confirm your eligibility.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>Can I use the app on multiple devices?</summary>
+                  <div class="faq-body"><p>Yes. Your Alphie Trader account can be accessed from multiple devices. Log in with your registered email and password on any supported device. For security, we recommend enabling two-factor authentication (2FA) on all devices you use.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>Where can I download the Alphie Trader app?</summary>
+                  <div class="faq-body"><p>Alphie Trader is available on the Apple App Store (iOS) and Google Play Store (Android). Search for "Alphie Trader" to find and download the app. If you experience any issues downloading or installing the app, please contact <a href="mailto:support@alphietrader.com" style="color:var(--indigo)">support@alphietrader.com</a>.</p></div>
+                </details>
+              </div>
+            </section>
+
+            <!-- ── Account & Verification ── -->
+            <section class="support-section" id="account-verification">
+              <div class="support-section-header">
+                <div class="support-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <div class="support-section-title">
+                  <h2>Account &amp; Verification</h2>
+                  <span>Identity verification, KYC, and account management.</span>
+                </div>
+              </div>
+              <div class="support-faqs">
+                <details class="faq-item">
+                  <summary>What is KYC and why is it required?</summary>
+                  <div class="faq-body"><p>KYC (Know Your Customer) is a standard identity verification process required under financial regulations. It allows us to confirm your identity, protect your account from unauthorised use, and comply with applicable laws. KYC must be completed before you can fund your account or access live features on the platform.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>What is accepted as Proof of Identity?</summary>
+                  <div class="faq-body">
+                    <p>We accept any government-issued photo ID &mdash; a passport, driver's licence, or national ID card &mdash; provided it meets all of the following requirements:</p>
+                    <ul>
+                      <li><strong>Original photo required.</strong> It must be a clear photo taken directly with a phone or digital camera.</li>
+                      <li><strong>Valid and active.</strong> The document must not be expired.</li>
+                      <li><strong>English name.</strong> The document must show your English name, or be in English.</li>
+                      <li><strong>No scanned copies.</strong> Scanned documents, photocopies, and black-and-white copies are not accepted.</li>
+                      <li><strong>No virtual IDs.</strong> Digital or virtual IDs, and screenshots of electronic IDs, are not accepted.</li>
+                    </ul>
+                  </div>
+                </details>
+                <details class="faq-item">
+                  <summary>What is accepted as Proof of Address?</summary>
+                  <div class="faq-body">
+                    <p>Your Proof of Address must be issued within the last 3 months and uploaded as an official PDF copy. You may submit a PDF copy of any one of the following:</p>
+                    <ul>
+                      <li><strong>Utility bills.</strong> Electricity, water, gas, or landline telephone bills.</li>
+                      <li><strong>Financial statements.</strong> Official bank or credit card statements.</li>
+                      <li><strong>Housing documents.</strong> Mortgage statements, or an active lease or tenancy agreement.</li>
+                      <li><strong>Government-issued ID.</strong> Any valid government-issued ID displaying your address, provided it has not already been submitted as your Proof of Identity.</li>
+                      <li><strong>Reference or introduction letter.</strong> An official letter from a financial institution regulated in Seychelles, from a regulated financial services business operating in an equivalent or FATF-compliant jurisdiction, or from a branch or subsidiary of a group headquartered in a well-regulated overseas jurisdiction that applies global compliance standards.</li>
+                    </ul>
+                  </div>
+                </details>
+                <details class="faq-item">
+                  <summary>How long does verification take?</summary>
+                  <div class="faq-body"><p>Most verifications are completed within 24 hours. In some cases additional review may be required, which can take up to 3 business days. You will be notified by email once your verification is approved, or if further information is needed from you.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>How do I reset my password?</summary>
+                  <div class="faq-body"><p>On the login screen, tap "Forgot Password." Enter the email address linked to your account and tap "Send Reset Link." Follow the instructions in the reset email to create a new password. If the email does not arrive within a few minutes, please check your spam folder or contact <a href="mailto:support@alphietrader.com" style="color:var(--indigo)">support@alphietrader.com</a>.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>How do I update my personal information?</summary>
+                  <div class="faq-body"><p>You can update most profile details from the "Settings" section of the app. For changes to core identity information such as your name or date of birth, please contact our support team at <a href="mailto:support@alphietrader.com" style="color:var(--indigo)">support@alphietrader.com</a>, as these changes may require re-verification.</p></div>
+                </details>
+              </div>
+            </section>
+
+            <!-- ── Deposits & Withdrawals ── -->
+            <section class="support-section" id="deposits-withdrawals">
+              <div class="support-section-header">
+                <div class="support-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                </div>
+                <div class="support-section-title">
+                  <h2>Deposits &amp; Withdrawals</h2>
+                  <span>Funding your account and withdrawing funds.</span>
+                </div>
+              </div>
+              <div class="support-faqs">
+                <details class="faq-item">
+                  <summary>How do I deposit funds into my account?</summary>
+                  <div class="faq-body"><p>Once your account is verified, open the app and go to <strong>Account &gt; Deposit</strong> under Banking. Select your preferred payment method, enter the amount, and follow the on-screen instructions to complete the transaction. We offer Bank Wire, Card, and Local Methods. The methods available to you vary by region, so always check <strong>Account &gt; Deposit</strong> in the app for the current list.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>How long does a deposit take to appear?</summary>
+                  <div class="faq-body"><p>Most deposits post instantly or within 30 to 60 minutes.</p>
+                    <ul>
+                      <li><strong>Bank Wire.</strong> Posting depends on your bank's processing times and typically takes 1 to 5 business days. If your bank wire deposit has not posted after 24 hours, please contact us.</li>
+                      <li><strong>Card and other methods.</strong> Your deposit should post instantly or within 30 to 60 minutes. If it has not reached your trading account, or you see any error, please contact us.</li>
+                    </ul>
+                    <p>You can reach us at <a href="mailto:support@alphietrader.com" style="color:var(--indigo)">support@alphietrader.com</a> with your transaction reference number and we will investigate promptly.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>How do I request a withdrawal?</summary>
+                  <div class="faq-body"><p>Go to <strong>Account &gt; Withdraw</strong> under Banking. Enter the amount, choose your withdrawal method, and confirm the request. We process withdrawals within 24 to 48 business hours, as our Finance team operates from 8:00 AM to 5:00 PM GMT+8. Once the withdrawal is completed, the posting time depends on your payment method and bank provider.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>What should I know before requesting a withdrawal?</summary>
+                  <div class="faq-body">
+                    <p>Three rules apply to every withdrawal request:</p>
+                    <ul>
+                      <li><strong>Card.</strong> You can only withdraw up to the total amount you have deposited by card. Profits must be withdrawn using a different method.</li>
+                      <li><strong>Bank Wire.</strong> We require a bank statement to verify account ownership and confirm your details are accurate.</li>
+                      <li><strong>Free margin.</strong> You may request a withdrawal while you have open positions, but your free margin must be at or above 150&#37; after the withdrawal, otherwise the request is declined.</li>
+                    </ul>
+                  </div>
+                </details>
+                <details class="faq-item">
+                  <summary>Are there fees for deposits or withdrawals?</summary>
+                  <div class="faq-body"><p>Applicable fees are displayed in the app at the time of each transaction. Fees may vary depending on the payment method, account type, and region. Please review fees before confirming any transaction. For specific fee enquiries, contact <a href="mailto:support@alphietrader.com" style="color:var(--indigo)">support@alphietrader.com</a>.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>Why has my withdrawal been delayed?</summary>
+                  <div class="faq-body"><p>Withdrawal delays can occur due to payment provider processing times, additional verification requirements, or high volumes. If your withdrawal has exceeded the stated processing window, please contact us at <a href="mailto:support@alphietrader.com" style="color:var(--indigo)">support@alphietrader.com</a> with your withdrawal reference and we will look into it for you.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>My card deposit was rejected &mdash; what should I do?</summary>
+                  <div class="faq-body"><p>This is usually a decline from your card issuer or bank, rather than an issue with your Alphie Trader account. Please contact your card issuer first to confirm there is no block on the transaction. If they confirm the card is fine and the deposit still fails, reach out to our support team at <a href="mailto:support@alphietrader.com" style="color:var(--indigo)">support@alphietrader.com</a>.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>Can I deposit using someone else's card or bank account?</summary>
+                  <div class="faq-body"><p>No. All deposits must be made using a card, bank account, or payment method registered in your own name. Deposits from third-party accounts, including company or business cards, are not accepted, may be reversed, and can delay any future withdrawal.</p></div>
+                </details>
+              </div>
+            </section>
+
+            <!-- ── Copy Trading ── -->
+            <section class="support-section" id="copy-trading">
+              <div class="support-section-header">
+                <div class="support-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+                </div>
+                <div class="support-section-title">
+                  <h2>Copy Trading</h2>
+                  <span>How to follow and mirror Aces on the platform.</span>
+                </div>
+              </div>
+              <div class="support-faqs">
+                <details class="faq-item">
+                  <summary>What is copy trading?</summary>
+                  <div class="faq-body"><p>Copy trading is a feature that allows you to automatically mirror the positions opened and closed by another trader on the platform. On Alphie Trader, a trader you can copy is called an <strong>Ace</strong>. When an Ace you are copying executes a trade, a proportional trade is placed in your account. You retain full control at all times and can pause or stop copying at any point. Please note that past performance of any Ace is not indicative of future results.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>How do I start copying an Ace?</summary>
+                  <div class="faq-body"><p>Start with the Leaderboard to browse available Aces and review their profiles and activity history. Tap "Copy" on an Ace's profile, set your Copy Fund and single trade limit, and confirm. Your account will then automatically mirror their activity. Copying only mirrors trades placed after you start, so positions the Ace already had open are not copied.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>Can I stop copying an Ace at any time?</summary>
+                  <div class="faq-body"><p>Yes. Open the Ace from your Aces list or go to their profile, then choose <strong>Stop copying</strong>. Once stopped, no new positions will be mirrored.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>What is a Copy Fund?</summary>
+                  <div class="faq-body"><p>Your Copy Fund is the portion of your account equity that you allocate to copying a specific Ace. You have a separate Copy Fund for each Ace you copy, and it rises and falls with the performance of that Ace's copied trades. If a Copy Fund runs out, new trades from that Ace stop being copied until you top it up.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>How is my copy allocation sized?</summary>
+                  <div class="faq-body"><p>Each copied position is sized against the Copy Fund you allocated to that Ace, and capped by the single trade limit you set for them. Review both settings before you start copying. You can adjust them at any time: open the Ace from your Aces list or from their profile, then choose <strong>Change copy limits</strong>.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>What is Auto-pilot in copy trading?</summary>
+                  <div class="faq-body"><p>Auto-pilot is turned on by default. It means your copied trades close automatically whenever the Ace closes their matching trade. You can turn Auto-pilot off for an individual trade to manage it yourself, for example to set your own Stop Loss or Take Profit. Note that turning it off is permanent for that trade and cannot be undone.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>Why can't I edit or partially close my copied trade?</summary>
+                  <div class="faq-body"><p>Auto-pilot is turned on for that trade, so it is managed automatically and cannot be edited manually. You can turn Auto-pilot off for that specific trade to take manual control, but this is a one-way action &mdash; Auto-pilot cannot be switched back on for that trade.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>I stopped copying an Ace, but I still have open trades from them &mdash; why?</summary>
+                  <div class="faq-body"><p>This is expected. Stopping a copy only prevents future trades from being mirrored. Any trades that were already open remain open, and you need to manage or close them manually.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>Why aren't an Ace's trades being copied into my account?</summary>
+                  <div class="faq-body">
+                    <p>This usually comes down to one of three things:</p>
+                    <ul>
+                      <li>Your Copy Fund is depleted, or too low relative to your available equity.</li>
+                      <li>Your single trade limit settings are too restrictive.</li>
+                      <li>The Ace opened the trade before you started copying &mdash; copying only mirrors trades placed after you start.</li>
+                    </ul>
+                    <p>Check your Copy Fund and limit settings first. If everything looks correct and trades are still missing, contact <a href="mailto:support@alphietrader.com" style="color:var(--indigo)">support@alphietrader.com</a>.</p>
+                  </div>
+                </details>
+                <details class="faq-item">
+                  <summary>Is there a fee for copy trading?</summary>
+                  <div class="faq-body"><p>Yes. A copy fee of 5% applies to the profit your copied trades make with each Ace: 4% goes to the Ace and 1% goes to Alphie. The fee is only charged when your total copied profit with that Ace reaches a new high, so you do not pay on a losing trade, or on a winning trade that only recovers earlier losses. For example, if your first copied trade earns $20, you pay $1.00 ($0.80 to the Ace and $0.20 to Alphie). If your next copied trade loses $10 and the one after earns $30, you pay only on the $20 above your previous high, which is another $1.00.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>How can I become an Ace?</summary>
+                  <div class="faq-body"><p>Anyone can become an Ace. Place a trade so that potential Copiers can see it, then make your performance and stats visible: go to <strong>Account &gt; Edit Profile</strong> and turn on the "Leaderboard and public stats" option, which displays your performance in the leaderboard and your public stats on your profile page.</p></div>
+                </details>
+              </div>
+            </section>
+
+            <!-- ── Portfolio & Trades ── -->
+            <section class="support-section" id="portfolio-trades">
+              <div class="support-section-header">
+                <div class="support-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                </div>
+                <div class="support-section-title">
+                  <h2>Portfolio &amp; Trades</h2>
+                  <span>Managing your open, closed, and pending positions.</span>
+                </div>
+              </div>
+              <div class="support-faqs">
+                <details class="faq-item">
+                  <summary>Where can I view my open positions?</summary>
+                  <div class="faq-body"><p>Your open positions are displayed in the "Portfolio" tab. Here you can view real-time details including entry price, current price, and position size. You can modify or close individual positions directly from this screen.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>How do I view my trade history?</summary>
+                  <div class="faq-body"><p>Your full trade history, including closed and expired positions, is available in the "History" section of the Portfolio tab. You can filter by date range, instrument, or trade type to review specific activity.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>What is a pending order?</summary>
+                  <div class="faq-body"><p>A pending order is an instruction to open a position at a specific price that has not yet been reached in the market. Pending orders are listed under the "Pending" tab in your Portfolio and can be modified or cancelled at any time before they are triggered.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>How do I close a position?</summary>
+                  <div class="faq-body"><p>In the Portfolio tab, tap the position you wish to close and select "Close Position." Review the details on the confirmation screen and confirm. The position will be closed at the current market price and the result will be reflected in your account balance.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>What products can I trade?</summary>
+                  <div class="faq-body">
+                    <p>Product availability:</p>
+                    <ul>
+                      <li><strong>Major FX</strong> &mdash; Available</li>
+                      <li><strong>Indices</strong> &mdash; Available</li>
+                      <li><strong>Commodities</strong> &mdash; Available</li>
+                      <li><strong>Crypto</strong> &mdash; Available</li>
+                      <li><strong>Shares</strong> &mdash; Coming soon</li>
+                    </ul>
+                    <p>Leverage depends on the instrument and your account type. To see the figure for any instrument, open it and tap <strong>Instrument Info</strong>. If you are looking for a specific instrument, contact <a href="mailto:support@alphietrader.com" style="color:var(--indigo)">support@alphietrader.com</a>.</p>
+                  </div>
+                </details>
+                <details class="faq-item">
+                  <summary>Do you offer swap-free accounts?</summary>
+                  <div class="faq-body"><p>Yes. Islamic or swap-free accounts are available on presentation of a Proof of Faith from the mosque you attend. Administrative fees apply to a swap-free account. To have your account converted, or to learn more, contact <a href="mailto:support@alphietrader.com" style="color:var(--indigo)">support@alphietrader.com</a>.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>Why did my trade close by itself?</summary>
+                  <div class="faq-body"><p>Trades can close automatically for a few reasons: your Stop Loss or Take Profit level was hit, the account's Margin Stop Out was triggered because equity ran too low, or &mdash; for copied trades &mdash; the Ace you are copying closed their position. You can see the exact reason under the <strong>Closed</strong> tab: open the trade and check the "Closed Event" field.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>Why can't I set a Stop Loss or Take Profit on my trade?</summary>
+                  <div class="faq-body"><p>This usually means the price you entered is on the wrong side of the current market price. For a Buy, your Stop Loss must be below and your Take Profit above the entry price; for a Sell, the reverse applies. You can also set these as a target profit or loss amount instead of an exact price.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>I need someone to investigate a trade</summary>
+                  <div class="faq-body">
+                    <p>Trade enquiries are reviewed by our dedicated Trade Specialists. To help them investigate, please send the following details:</p>
+                    <ul>
+                      <li><strong>Platform and app version</strong> &mdash; Android or iOS, plus the exact app version.</li>
+                      <li><strong>Account type</strong> &mdash; Demo or Live.</li>
+                      <li><strong>Instrument and market status</strong> &mdash; for example EURUSD, and whether the market was open.</li>
+                      <li><strong>Identifiers</strong> &mdash; the Position ID or Order ID.</li>
+                      <li><strong>Trade origin</strong> &mdash; a normal trade or a copied trade. For copied trades, include the Ace's name and whether Auto-pilot was on or off.</li>
+                      <li><strong>Summary of the issue</strong> &mdash; for example unable to open or close trades, or trades closed without an apparent reason.</li>
+                      <li><strong>Exact error displayed</strong> &mdash; the verbatim error title and message, if one was shown.</li>
+                      <li><strong>Closed Event field</strong> &mdash; the value under the closed trade detail, for auto-close enquiries.</li>
+                      <li><strong>Balance bar metrics</strong> &mdash; Balance, Equity Total, Equity Available, Equity Used, and Margin Level.</li>
+                      <li><strong>Attachments</strong> &mdash; a timestamped full screen capture or screen recording.</li>
+                    </ul>
+                    <p>Send these to <a href="mailto:support@alphietrader.com" style="color:var(--indigo)">support@alphietrader.com</a>.</p>
+                  </div>
+                </details>
+              </div>
+            </section>
+
+            <!-- ── Community Features ── -->
+            <section class="support-section" id="community">
+              <div class="support-section-header">
+                <div class="support-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+                </div>
+                <div class="support-section-title">
+                  <h2>Community Features</h2>
+                  <span>Social feed, leaderboard, and community chat.</span>
+                </div>
+              </div>
+              <div class="support-faqs">
+                <details class="faq-item">
+                  <summary>What is the social feed?</summary>
+                  <div class="faq-body"><p>The social feed is a real-time stream of activity from traders on the platform, including trade ideas, market commentary, and shared positions from traders you follow. You can like, comment, and interact with posts directly within the feed. Content in the feed does not constitute financial advice.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>How does the leaderboard work?</summary>
+                  <div class="faq-body"><p>The leaderboard displays a ranking of traders on the platform based on activity and performance metrics. Rankings are updated regularly and can be filtered by time period. The leaderboard is provided for informational purposes only and does not constitute a recommendation to follow any particular trader.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>How do I use the community chat?</summary>
+                  <div class="faq-body"><p>Community chat is accessible from the "Community" section of the app. You can join general discussion channels or topic-specific rooms. Please adhere to the community guidelines at all times. The Alphie team moderates chat channels to maintain a respectful and constructive environment.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>How do I report inappropriate content?</summary>
+                  <div class="faq-body"><p>Tap the "…" or report icon next to any post, comment, or user profile and select "Report." Our moderation team reviews all reports. For urgent matters, you can contact us directly at <a href="mailto:support@alphietrader.com" style="color:var(--indigo)">support@alphietrader.com</a>.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>I reported a post, but it's still visible &mdash; is my report being ignored?</summary>
+                  <div class="faq-body"><p>No. Reports are reviewed by our moderation team in the background rather than removing content instantly. If you would like a post hidden from your own view right away, you can block the user who posted it.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>Why can't I find a trader to start a chat with?</summary>
+                  <div class="faq-body"><p>By default, the New Chat screen lists only the traders you already follow, so anyone else will not appear straight away. Type their name into the search field to find them, then start the chat.</p></div>
+                </details>
+              </div>
+            </section>
+
+            <!-- ── Practice Account ── -->
+            <section class="support-section" id="demo-account">
+              <div class="support-section-header">
+                <div class="support-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                </div>
+                <div class="support-section-title">
+                  <h2>Practice Account</h2>
+                  <span>Explore the platform with a virtual account.</span>
+                </div>
+              </div>
+              <div class="support-faqs">
+                <details class="faq-item">
+                  <summary>What is the practice account?</summary>
+                  <div class="faq-body"><p>The practice account lets you explore the Alphie Trader platform using virtual funds. No real money is involved. It is designed to help you familiarise yourself with the app's interface, tools, and features before deciding to open a live account. Activity in the practice account carries no financial risk.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>How do I switch between my practice and live accounts?</summary>
+                  <div class="faq-body"><p>You can switch between your practice and live account using the account selector in the app's main navigation or settings menu. Data is kept entirely separate between the two account types. Switching accounts does not affect your live account balance or any open positions.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>How do I top up my Practice Account?</summary>
+                  <div class="faq-body"><p>Go to <strong>Account &gt; Request Virtual Funds</strong> under Banking and tap Submit Request. Each top up adds a fixed &#36;100,000 to your Practice Account. Your balance must be under &#36;10,000 for you to request one. Requests may take up to 48 hours.</p></div>
+                </details>
+              </div>
+            </section>
+
+            <!-- ── Security ── -->
+            <section class="support-section" id="security">
+              <div class="support-section-header">
+                <div class="support-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div class="support-section-title">
+                  <h2>Security</h2>
+                  <span>Protecting your account and funds.</span>
+                </div>
+              </div>
+              <div class="support-faqs">
+                <details class="faq-item">
+                  <summary>How does Alphie Trader protect my account?</summary>
+                  <div class="faq-body"><p>Alphie Trader uses industry-standard security measures including encrypted data transmission, secure authentication protocols, and two-factor authentication (2FA). Client funds are held in segregated accounts, kept separate from the company's operational funds at all times.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>How do I enable two-factor authentication (2FA)?</summary>
+                  <div class="faq-body"><p>Go to "Settings" in the app and select "Security," then tap "Enable Two-Factor Authentication." Follow the on-screen instructions to link an authenticator app or set up SMS-based verification. We strongly recommend enabling 2FA on your account.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>What should I do if I suspect unauthorised access?</summary>
+                  <div class="faq-body"><p>Change your password immediately, then contact us at <a href="mailto:support@alphietrader.com" style="color:var(--indigo)">support@alphietrader.com</a> without delay. Please include as much detail as possible about the suspected activity so we can investigate and take appropriate action quickly.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>Is Alphie Trader regulated?</summary>
+                  <div class="faq-body"><p>Alphie Trader is regulated by the Seychelles Financial Services Authority (FSA). Client funds are held in segregated accounts with bank-level security measures applied across all account tiers.</p></div>
+                </details>
+              </div>
+            </section>
+
+            <!-- ── Troubleshooting & Errors ── -->
+            <section class="support-section" id="troubleshooting">
+              <div class="support-section-header">
+                <div class="support-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </div>
+                <div class="support-section-title">
+                  <h2>Troubleshooting &amp; Errors</h2>
+                  <span>Fixing common issues and app error messages.</span>
+                </div>
+              </div>
+              <div class="support-faqs">
+                <details class="faq-item">
+                  <summary>My chart isn't loading or appears blank &mdash; what should I do?</summary>
+                  <div class="faq-body"><p>This is usually a temporary connectivity or data issue rather than a problem with your account. Try switching instrument or timeframe, check your internet connection, and fully close and reopen the app. If charts stay blank across multiple instruments, please contact <a href="mailto:support@alphietrader.com" style="color:var(--indigo)">support@alphietrader.com</a>.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>I'm not receiving push notifications &mdash; what can I check?</summary>
+                  <div class="faq-body"><p>First, make sure notifications are allowed for the app in your phone's system settings. Then check that the relevant toggle is turned on inside the app's Notification Settings &mdash; categories such as trade alerts and Ace updates are controlled individually. If both are enabled, you are logged in, and you still receive no alerts, please contact <a href="mailto:support@alphietrader.com" style="color:var(--indigo)">support@alphietrader.com</a>.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>I see a "Something went wrong" error &mdash; what does it mean?</summary>
+                  <div class="faq-body"><p>This is the general error the app shows when something unexpected happens, so it does not point to one specific cause. Tap Retry, and if that does not clear it, check your connection and restart the app. If it keeps happening, please contact <a href="mailto:support@alphietrader.com" style="color:var(--indigo)">support@alphietrader.com</a> with a screenshot.</p></div>
+                </details>
+                <details class="faq-item">
+                  <summary>Why am I being asked to update the app before I can continue?</summary>
+                  <div class="faq-body"><p>When a new required version is released, the app prompts you to update before you can keep using it. Updating gives you the latest features, improvements and bug fixes. Tap the prompt to be taken to the App Store or Google Play to update.</p></div>
+                </details>
+              </div>
+            </section>
+
+            <!-- ── Bottom contact card ── -->
+            <div class="support-contact-card">
+              <h3>Still need help?</h3>
+              <p>Our support team is on hand to assist you.<br />Send us an email and we'll respond within 24–48 hours.</p>
+              <a href="mailto:support@alphietrader.com" class="email-cta">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                support@alphietrader.com
+              </a>
+            </div>
+
+          </div><!-- /support-main -->
+        </div><!-- /support-grid -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="logo-white.png" alt="Alphie Trader" class="footer-logo" />
+          <p>A hedge fund in your pocket.</p>
+          <div class="social-links" aria-label="Social media">
+            <a href="https://www.facebook.com/people/alphie-trader/61585912577670/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95C18.05 21.45 22 17.19 22 12z"/></svg></a>
+            <a href="https://www.instagram.com/alphietrader/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+            <a href="https://www.tiktok.com/@alphietrader" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg></a>
+            <a href="https://x.com/alphietrader" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.259 5.631 5.905-5.631zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="https://www.threads.com/@alphietrader" target="_blank" rel="noopener noreferrer" aria-label="Threads"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.028-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.583-1.301-.88-2.344-.887h-.046c-.847 0-1.802.208-2.543 1.492l-1.792-1.02c.918-1.683 2.386-2.572 4.358-2.572h.063c3.016.018 4.813 1.842 5.115 5.037.236.067.466.137.69.21 2.172.693 3.472 2.097 3.863 4.123.428 2.188-.132 4.838-2.254 6.918C17.029 23.159 14.938 24 12.186 24zm.024-9.69c-.06 0-.12.002-.181.006-1.01.057-1.862.35-2.41.824-.484.418-.706.967-.674 1.63.07 1.262 1.176 2.019 2.98 1.922 1.217-.066 2.124-.548 2.695-1.434.527-.82.778-1.98.748-3.447a11.651 11.651 0 0 0-3.158-.501z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="mailto:support@alphietrader.com">support@alphietrader.com</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="support.html">Help Centre</a>
+          <a href="product.html">Product Features</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="legal.html">Legals</a>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <p>Alphie Trader Limited is a Securities Dealer with License number SD168 regulated by the Seychelles Financial Services Authority (FSA) and registered with company number 8433642-1. Client funds are held in segregated accounts.</p>
+        <p>Trading involves risk. CFDs, Forex, Crypto, and Derivatives trading can result in significant losses. Only trade with money you can afford to lose. Past performance does not guarantee future results.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
